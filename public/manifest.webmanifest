@@ -1,7 +1,7 @@
 {
-  "name": "conexao-verde",
-  "short_name": "conexao-verde",
-  "theme_color": "#1976d2",
+  "name": "Conexão Verde",
+  "short_name": "Conexão Verde",
+  "theme_color": "#3b5704",
   "background_color": "#fafafa",
   "display": "standalone",
   "scope": "./",

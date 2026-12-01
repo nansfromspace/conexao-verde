@@ -11,7 +11,7 @@
 <div class="filtro-bottom-sheet" *ngIf="filtroAberto">
   <div class="filtro-header">
     <h2>Filtro</h2>
-    <button class="fechar" (click)="fecharFiltro()">
+    <button class="fechar" aria-label="Fechar filtros" (click)="fecharFiltro()">
       <i class="fa-solid fa-xmark"></i>
     </button>
   </div>
@@ -144,7 +144,7 @@
 
 <div class="detalhes-bottom-sheet" *ngIf="detalhesAbertos">
   <div class="detalhes-header">
-    <button class="fechar" (click)="fecharDetalhes()">
+    <button class="fechar" aria-label="Fechar detalhes" (click)="fecharDetalhes()">
       <i class="fa-solid fa-xmark"></i>
     </button>
   </div>
@@ -173,7 +173,7 @@
       </span>
     </div>
 
-    <div class="like-container" (click)="toggleFavorito()">
+    <div class="like-container" role="button" tabindex="0" [attr.aria-pressed]="projetoFavoritado" (click)="toggleFavorito()" (keydown.enter)="toggleFavorito()">
       <i [class]="projetoFavoritado ? 'fa-solid fa-heart favoritado' : 'fa-regular fa-heart'"></i>
       <span>{{ projetoFavoritado ? 'Favoritado' : 'Favoritar' }}</span>
     </div>

@@ -25,3 +25,10 @@
   .leaflet-tile-pane {
     filter: grayscale(0.85) brightness(1.06) contrast(0.9);
   }
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #d4f141;
+  outline-offset: 2px;
+}

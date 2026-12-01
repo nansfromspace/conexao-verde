@@ -21,3 +21,7 @@
     width: 100%;
     z-index: 0;
   }
+
+  .leaflet-tile-pane {
+    filter: grayscale(0.85) brightness(1.06) contrast(0.9);
+  }

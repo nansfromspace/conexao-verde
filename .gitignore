@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Relatorios gerados pelos testes (Robot Framework)
+/results
+/log.html
+/report.html
+/output.xml

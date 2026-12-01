@@ -3,5 +3,5 @@
 
 *** Variables ***
 ${URL}    http://localhost:4200
-${USER}   nathaliegiuliani@hotmail.com
-${PASS}   123456
+${USER}   %{CV_EMAIL}
+${PASS}   %{CV_SENHA}

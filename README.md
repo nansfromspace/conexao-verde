@@ -17,6 +17,7 @@
 ✅ Login e registro com email/senha  
 ✅ Login e registro com Google OAuth  
 ✅ Validação de usuário registrado antes do login  
+✅ Opção de explorar o mapa sem login  
 
 ### Mapa Interativo
 ✅ Visualização de projetos ambientais no mapa com Leaflet  
@@ -40,6 +41,7 @@
 ✅ Contador de pessoas confirmadas exibido no modal e no card  
 ✅ Permite cancelar a participação a qualquer momento  
 ✅ Sincronização com Firestore (coleção `participacoes`)  
+✅ Página "Meus projetos" com os projetos confirmados pelo usuário e opção de cancelar  
 
 ### Depoimentos
 ✅ Página de avaliações com sistema de estrelas (1-5)  
@@ -48,7 +50,7 @@
 ✅ Timestamp automático com serverTimestamp  
 
 ### Navegação
-✅ Bottom navigation bar com 3 seções (Mapa, Depoimentos, Favoritos)  
+✅ Bottom navigation bar com 4 seções (Início, Mapa, Favoritos, Meus projetos), com texto abaixo dos ícones  
 ✅ Top navigation com logo clicável para voltar à home  
 ✅ Botão de logout  
 
@@ -106,6 +108,7 @@ src/
 │   ├── tela-inicial/          # Home com botão para o mapa
 │   ├── tela-do-mapa/          # Mapa interativo + filtros
 │   ├── tela-de-favoritos/     # Lista de favoritos
+│   ├── tela-meus-projetos/    # Projetos com participação confirmada
 │   └── tela-de-depoimentos/   # Avaliações e depoimentos
 ├── assets/
 │   └── images/                # Logos e ícones
@@ -130,7 +133,14 @@ pip install -r tests/requirements.txt
 ng serve
 ```
 
-3. **Em outro terminal, execute os testes**
+3. **Defina as credenciais de uma conta de teste** (nunca grave e-mail ou senha nos arquivos)
+```bash
+export CV_EMAIL="email-da-conta-de-teste"
+export CV_SENHA="senha-da-conta-de-teste"
+```
+No Windows (PowerShell), use `$env:CV_EMAIL = "..."` e `$env:CV_SENHA = "..."`.
+
+4. **Em outro terminal, execute os testes**
 ```bash
 robot -d results tests/automacao/tests/
 ```

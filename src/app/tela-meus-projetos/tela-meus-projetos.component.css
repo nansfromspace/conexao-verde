@@ -1,0 +1,21 @@
+.botao-cancelar {
+  flex: 1;
+  background-color: #e74c3c;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.botao-cancelar:hover {
+  background-color: #c0392b;
+}

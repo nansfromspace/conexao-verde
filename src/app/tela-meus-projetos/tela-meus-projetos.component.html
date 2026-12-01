@@ -1,0 +1,61 @@
+<app-top-nav></app-top-nav>
+
+<div class="favoritos-container">
+  <div class="header-favoritos">
+    <h1>Meus projetos</h1>
+    <p class="subtitulo">Projetos em que você confirmou participação</p>
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <p>Carregando seus projetos...</p>
+  </div>
+
+  <div *ngIf="!usuarioLogado && !carregando" class="mensagem-vazia">
+    <i class="fa-solid fa-user-lock icone-grande"></i>
+    <h2>Faça login para ver seus projetos</h2>
+    <p>Entre na sua conta para acompanhar os projetos em que você confirmou participação</p>
+    <a routerLink="/login" class="botao-login">Fazer Login</a>
+  </div>
+
+  <div *ngIf="erroAoCarregar && !carregando" class="mensagem-vazia">
+    <i class="fa-solid fa-triangle-exclamation icone-grande"></i>
+    <h2>Não foi possível carregar seus projetos</h2>
+    <p>Tente novamente em alguns instantes</p>
+  </div>
+
+  <div *ngIf="usuarioLogado && !carregando && !erroAoCarregar && projetosConfirmados.length === 0" class="mensagem-vazia">
+    <i class="fa-regular fa-calendar-check icone-grande"></i>
+    <h2>Nenhuma participação confirmada</h2>
+    <p>Abra um projeto no mapa e confirme sua participação para vê-lo aqui!</p>
+    <a routerLink="/mapa" class="botao-explorar">Explorar Projetos</a>
+  </div>
+
+  <div *ngIf="!carregando && projetosConfirmados.length > 0" class="lista-favoritos">
+    <div *ngFor="let projeto of projetosConfirmados" class="card-projeto">
+      <div class="card-header">
+        <h3>{{ projeto.nome }}</h3>
+        <span class="badge-tipo">{{ projeto.tipo }}</span>
+      </div>
+
+      <div class="card-info">
+        <p><i class="fa-solid fa-location-dot"></i> {{ projeto.endereco }}</p>
+        <p><i class="fa-solid fa-clock"></i> {{ projeto.horario }}</p>
+        <p><i class="fa-solid fa-leaf"></i> {{ projeto.nomeOng }}</p>
+      </div>
+
+      <div class="card-actions">
+        <button (click)="cancelarParticipacao(projeto.id)" class="botao-cancelar">
+          <i class="fa-solid fa-circle-xmark"></i>
+          Cancelar participação
+        </button>
+        <a routerLink="/mapa" class="botao-ver-mapa">
+          <i class="fa-solid fa-map"></i>
+          Ver no Mapa
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-bottom-nav></app-bottom-nav>

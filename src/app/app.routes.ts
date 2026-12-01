@@ -5,6 +5,7 @@ import { TelaDoMapaComponent } from './tela-do-mapa/tela-do-mapa.component';
 import { TelaDeLoginComponent } from './tela-de-login/tela-de-login.component';
 import { TelaDeFavoritosComponent } from './tela-de-favoritos/tela-de-favoritos.component';
 import { TelaDeDepoimentosComponent } from './tela-de-depoimentos/tela-de-depoimentos.component';
+import { TelaMeusProjetosComponent } from './tela-meus-projetos/tela-meus-projetos.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'splash', pathMatch: 'full' },
@@ -28,4 +29,5 @@ export const routes: Routes = [
   { path: 'login', component: TelaDeLoginComponent },
   { path: 'favoritos', component: TelaDeFavoritosComponent },
   { path: 'depoimentos', component: TelaDeDepoimentosComponent },
+  { path: 'meus-projetos', component: TelaMeusProjetosComponent },
 ];
